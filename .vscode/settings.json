@@ -1,0 +1,13 @@
+{
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+    "java.project.sourcePaths": [
+        "src/main/java"
+    ],
+    "java.project.outputPath": "build/classes",
+    "java.project.referencedLibraries": [
+        "../course-selection-system/tools/tomcat/lib/servlet-api.jar",
+        "src/main/webapp/WEB-INF/lib/*.jar"
+    ],
+    "java.configuration.updateBuildConfiguration": "disabled"
+}

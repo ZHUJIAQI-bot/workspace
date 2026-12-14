@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>余量餐食预约平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page-shell">
+    <section id="login-view" class="login-layout">
+        <div>
+            <p class="eyebrow">MEAL RESCUE</p>
+            <h1>校园余量餐食预约平台</h1>
+            <p class="lead">限时预约、一次性取餐码、超时释放与候补递补。</p>
+            <div class="demo-accounts">
+                <button data-account="student">学生端</button>
+                <button data-account="merchant">商家端</button>
+                <button data-account="admin">管理端</button>
+            </div>
+        </div>
+        <div class="panel login-panel">
+            <h2>登录</h2>
+            <form id="login-form">
+                <label for="username">用户名</label>
+                <input id="username" value="student" autocomplete="username">
+                <label for="password">密码</label>
+                <input id="password" type="password" value="123456" autocomplete="current-password">
+                <button class="primary" id="login-button" type="submit">登录</button>
+            </form>
+            <p id="login-message" class="message" hidden></p>
+        </div>
+    </section>
+
+    <section id="app-view" hidden>
+        <header class="app-header">
+            <div><p class="eyebrow">MEAL RESCUE</p><h1>余量餐食预约</h1></div>
+            <div class="account">
+                <span id="role-badge"></span>
+                <strong id="account-name"></strong>
+                <button id="logout-button" class="secondary">退出</button>
+            </div>
+        </header>
+        <p id="app-message" class="message" hidden></p>
+
+        <section id="student-view" hidden>
+            <div class="panel filter-panel">
+                <h2>筛选餐食</h2>
+                <form id="filter-form" class="inline-form">
+                    <label>校区<select id="campus"><option>北校区</option><option>南校区</option></select></label>
+                    <label>最大步行时间<input id="max-walk" type="number" min="1" max="60" value="30"></label>
+                    <label>饮食偏好<input id="diet" placeholder="轻食、正餐、素食"></label>
+                    <button class="primary" type="submit">刷新推荐</button>
+                </form>
+            </div>
+            <div class="content-grid">
+                <section class="panel">
+                    <div class="panel-title"><h2>推荐餐食</h2><span>按取餐时限筛选</span></div>
+                    <div id="offer-grid" class="offer-grid"></div>
+                </section>
+                <aside>
+                    <section class="panel">
+                        <h2>我的预约</h2>
+                        <div id="reservation-list" class="stack"></div>
+                    </section>
+                    <section class="panel">
+                        <h2>我的候补</h2>
+                        <div id="waitlist" class="stack"></div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section id="merchant-view" hidden>
+            <div class="content-grid merchant-grid">
+                <section class="panel">
+                    <h2>发布余量餐食</h2>
+                    <form id="offer-form" class="stack-form">
+                        <label>餐食名称<input id="offer-title" required></label>
+                        <label>简介<input id="offer-description"></label>
+                        <div class="two-column">
+                            <label>份数<input id="offer-quantity" type="number" min="1" value="5" required></label>
+                            <label>饮食标签<input id="offer-tags" placeholder="轻食"></label>
+                        </div>
+                        <div class="two-column">
+                            <label>可取开始<input id="pickup-start" type="datetime-local" required></label>
+                            <label>最晚取餐<input id="pickup-deadline" type="datetime-local" required></label>
+                        </div>
+                        <button class="primary" type="submit">发布餐食</button>
+                    </form>
+                </section>
+                <section class="panel">
+                    <h2>核销取餐码</h2>
+                    <form id="redeem-form" class="inline-form">
+                        <input id="redeem-code" inputmode="numeric" maxlength="6" placeholder="六位取餐码" required>
+                        <button class="primary" type="submit">核销</button>
+                    </form>
+                    <p class="hint">同一个取餐码只能核销一次；超时预约会自动失效。</p>
+                </section>
+            </div>
+            <section class="panel">
+                <h2>我的餐食</h2>
+                <div id="merchant-offers" class="table-wrap"></div>
+            </section>
+            <section class="panel">
+                <h2>预约记录</h2>
+                <div id="merchant-reservations" class="table-wrap"></div>
+            </section>
+        </section>
+
+        <section id="admin-view" hidden>
+            <div id="admin-stats" class="stats-grid"></div>
+            <section class="panel">
+                <h2>平台说明</h2>
+                <p class="hint">管理员端当前提供运营总览，异常预约、商家审核和人工释放可在后续扩展。</p>
+            </section>
+        </section>
+    </section>
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
